@@ -93,17 +93,13 @@ function init() {
     showFinalResults(data);
   });
 
-  // Return to lobby
-  network.on('returnToLobby', (data) => {
+  // Return to lobby (between rounds or after game over)
+  // lobby.js handles showing the lobby with round info
+  // main.js just cleans up game/results screens
+  network.on('returnToLobby', () => {
+    hideRoundResults();
     hideFinalResults();
     stopGameScreen();
-    // Show landing screen - players need to rejoin or the lobby resets
-    showScreen('lobby', {
-      code: data.code || document.getElementById('lobbyCode')?.textContent,
-      players: data.players,
-      creatorId: data.creatorId,
-      isCreator: network.id === data.creatorId,
-    });
   });
 
   // Handle disconnect

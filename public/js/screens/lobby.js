@@ -4,6 +4,8 @@ import { showScreen } from '../main.js';
 let currentPlayers = [];
 let creatorId = null;
 let roomCode = null;
+let nextRound = 1;
+let totalRounds = 2;
 
 export function initLobby() {
   const btnStart = document.getElementById('btnStartGame');
@@ -34,11 +36,19 @@ export function initLobby() {
   network.on('returnToLobby', (data) => {
     currentPlayers = data.players;
     creatorId = data.creatorId;
+
+    // Track which round is next
+    const currentRound = data.currentRound || 0;
+    totalRounds = data.totalRounds || 2;
+    nextRound = currentRound + 1;
+
     showScreen('lobby', {
-      code: roomCode,
+      code: data.code || roomCode,
       players: currentPlayers,
       creatorId: creatorId,
       isCreator: network.id === creatorId,
+      nextRound,
+      totalRounds,
     });
   });
 }
@@ -48,10 +58,27 @@ export function showLobby(data) {
   currentPlayers = data.players;
   creatorId = data.creatorId;
 
+  if (data.nextRound !== undefined) nextRound = data.nextRound;
+  if (data.totalRounds !== undefined) totalRounds = data.totalRounds;
+
   document.getElementById('lobbyCode').textContent = roomCode;
 
   const btnStart = document.getElementById('btnStartGame');
   const waitingMsg = document.getElementById('waitingMsg');
+
+  // Update button text based on round
+  if (nextRound > 1 && nextRound <= totalRounds) {
+    btnStart.textContent = `Start Round ${nextRound}`;
+    waitingMsg.textContent = `Waiting for host to start Round ${nextRound}...`;
+  } else if (nextRound > totalRounds) {
+    // After game over, reset
+    nextRound = 1;
+    btnStart.textContent = 'Start Game';
+    waitingMsg.textContent = 'Waiting for host to start...';
+  } else {
+    btnStart.textContent = 'Start Game';
+    waitingMsg.textContent = 'Waiting for host to start...';
+  }
 
   if (data.isCreator || network.id === creatorId) {
     btnStart.style.display = 'block';
