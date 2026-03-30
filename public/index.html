@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OM Product x Data Battle Royale</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Game Canvas (always present, hidden when not playing) -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Landing Screen -->
+  <div id="screen-landing" class="screen active">
+    <div class="landing-container">
+      <h1 class="game-title">OM PRODUCT x DATA</h1>
+      <h2 class="game-title-sub">BATTLE ROYALE</h2>
+      <p class="game-subtitle">Last one standing wins!</p>
+
+      <div class="landing-actions">
+        <div class="action-card">
+          <h2>Create Game</h2>
+          <p>Start a new room and invite friends</p>
+          <input type="text" id="createName" placeholder="Your Name *" maxlength="15">
+          <div class="avatar-upload">
+            <label for="createAvatar" class="avatar-label">
+              <div class="avatar-preview" id="createAvatarPreview">
+                <span>+</span>
+              </div>
+              <span class="avatar-label-text">Upload Photo *<small class="avatar-hint">(Your character!)</small></span>
+            </label>
+            <input type="file" id="createAvatar" accept="image/*" hidden>
+          </div>
+          <button id="btnCreate" class="btn btn-primary">Create Room</button>
+        </div>
+
+        <div class="divider">OR</div>
+
+        <div class="action-card">
+          <h2>Join Game</h2>
+          <p>Enter a room code to join</p>
+          <input type="text" id="joinCode" placeholder="Room Code" maxlength="4" style="text-transform:uppercase">
+          <input type="text" id="joinName" placeholder="Your Name *" maxlength="15">
+          <div class="avatar-upload">
+            <label for="joinAvatar" class="avatar-label">
+              <div class="avatar-preview" id="joinAvatarPreview">
+                <span>+</span>
+              </div>
+              <span class="avatar-label-text">Upload Photo *<small class="avatar-hint">(Your character!)</small></span>
+            </label>
+            <input type="file" id="joinAvatar" accept="image/*" hidden>
+          </div>
+          <button id="btnJoin" class="btn btn-secondary">Join Room</button>
+        </div>
+      </div>
+      <p id="landingError" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- Lobby Screen -->
+  <div id="screen-lobby" class="screen">
+    <div class="lobby-container">
+      <div class="lobby-header">
+        <h1>GAME LOBBY</h1>
+        <div class="room-code">Room Code: <span id="lobbyCode"></span></div>
+      </div>
+
+      <div class="lobby-content">
+        <div class="lobby-left">
+          <h2>Players (<span id="playerCount">0</span>/20)</h2>
+          <div id="playerList" class="player-list"></div>
+        </div>
+
+        <div class="lobby-right">
+          <div class="instructions-box">
+            <h2>How to Play</h2>
+            <ul>
+              <li><strong>WASD</strong> or <strong>Arrow Keys</strong> - Move</li>
+              <li><strong>Auto-Shoot</strong> - Your character shoots non-stop! Aims at nearest enemy when close.</li>
+              <li><strong>Tab</strong> - Scoreboard</li>
+            </ul>
+            <h3>Rules</h3>
+            <ul>
+              <li>Your uploaded photo IS your character</li>
+              <li>Your character always fires! Get close for auto-aim</li>
+              <li>Last player standing wins the round</li>
+              <li>2 rounds per game</li>
+              <li>A shrinking zone forces players together</li>
+              <li>Stay inside the safe zone or take damage!</li>
+              <li>Points: Placement + 2pts per kill</li>
+              <li>Highest total score after 2 rounds wins!</li>
+            </ul>
+          </div>
+          <button id="btnStartGame" class="btn btn-primary btn-large" style="display:none">
+            Start Game
+          </button>
+          <p id="waitingMsg" class="waiting-msg">Waiting for host to start...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Countdown Overlay -->
+  <div id="screen-countdown" class="screen overlay">
+    <div class="countdown-content">
+      <h2>Round <span id="countdownRound">1</span></h2>
+      <div id="countdownNumber" class="countdown-number">3</div>
+    </div>
+  </div>
+
+  <!-- Round Results Overlay -->
+  <div id="screen-roundResults" class="screen overlay">
+    <div class="results-container">
+      <h1>Round <span id="resultRound">1</span> Results</h1>
+      <table id="roundResultsTable" class="results-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Kills</th>
+            <th>Round Score</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="results-timer">Next round in <span id="roundTimer">8</span>s...</p>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="screen-gameOver" class="screen overlay">
+    <div class="gameover-container">
+      <h1>GAME OVER</h1>
+      <div id="winnerDisplay" class="winner-display"></div>
+      <table id="finalResultsTable" class="results-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Kills</th>
+            <th>Total Score</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="results-timer">Returning to lobby in <span id="gameOverTimer">15</span>s...</p>
+    </div>
+  </div>
+
+  <!-- Spectator Banner -->
+  <div id="spectatorBanner" class="spectator-banner" style="display:none">
+    <span>ELIMINATED</span> - Spectating: <span id="spectatingName">...</span>
+    <small>(Left/Right arrow to switch)</small>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
