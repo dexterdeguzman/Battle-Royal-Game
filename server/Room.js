@@ -87,14 +87,25 @@ class Room {
     if (this.state !== 'LOBBY') return;
     if (this.players.size < 1) return; // allow 1 for testing
 
-    // Reset scores
-    this.currentRound = 0;
-    this.roundScores = [];
-    this.totalScores = {};
-    for (const p of this.players.values()) {
-      p.roundScores = [];
-      p.totalScore = 0;
-      p.totalKills = 0;
+    // Only reset scores on the very first round
+    if (this.currentRound === 0) {
+      this.roundScores = [];
+      this.totalScores = {};
+      for (const p of this.players.values()) {
+        p.roundScores = [];
+        p.totalScore = 0;
+        p.totalKills = 0;
+      }
+    } else {
+      // New players who joined between rounds start with 0
+      for (const p of this.players.values()) {
+        if (this.totalScores[p.id] === undefined) {
+          p.roundScores = [];
+          p.totalScore = 0;
+          p.totalKills = 0;
+          this.totalScores[p.id] = 0;
+        }
+      }
     }
 
     this.startNextRound();
@@ -242,15 +253,30 @@ class Room {
 
     results.sort((a, b) => b.roundScore - a.roundScore);
 
+    const isLastRound = this.currentRound >= C.ROUNDS_PER_GAME;
+
     this.io.to(this.code).emit('roundEnd', {
       round: this.currentRound,
       results,
-      isLastRound: this.currentRound >= C.ROUNDS_PER_GAME,
+      isLastRound,
     });
 
-    // Next round or game over after delay
+    // Return to lobby after showing results (so new players can join)
+    // or end game if last round
     setTimeout(() => {
-      this.startNextRound();
+      if (isLastRound) {
+        this.endGame();
+      } else {
+        // Return to lobby between rounds
+        this.state = 'LOBBY';
+        this.io.to(this.code).emit('returnToLobby', {
+          code: this.code,
+          players: this.getPlayerList(),
+          creatorId: this.creatorId,
+          currentRound: this.currentRound,
+          totalRounds: C.ROUNDS_PER_GAME,
+        });
+      }
     }, C.ROUND_END_DISPLAY * 1000);
   }
 
@@ -313,13 +339,16 @@ class Room {
 
     this.io.to(this.code).emit('gameOver', { results, winner });
 
-    // Return to lobby after delay
+    // Return to lobby after delay (reset round counter for fresh game)
     setTimeout(() => {
       this.state = 'LOBBY';
+      this.currentRound = 0;
       this.io.to(this.code).emit('returnToLobby', {
         code: this.code,
         players: this.getPlayerList(),
         creatorId: this.creatorId,
+        currentRound: 0,
+        totalRounds: C.ROUNDS_PER_GAME,
       });
     }, C.GAME_OVER_DISPLAY * 1000);
   }
