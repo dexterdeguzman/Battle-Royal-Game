@@ -9,10 +9,28 @@ let totalRounds = 2;
 
 export function initLobby() {
   const btnStart = document.getElementById('btnStartGame');
+  const btnCopy = document.getElementById('btnCopyLink');
 
   btnStart.addEventListener('click', () => {
     network.startGame();
     btnStart.disabled = true;
+  });
+
+  // Copy invite link
+  btnCopy.addEventListener('click', () => {
+    const url = new URL(window.location);
+    url.searchParams.set('room', roomCode);
+    navigator.clipboard.writeText(url.toString()).then(() => {
+      btnCopy.textContent = 'Copied!';
+      btnCopy.classList.add('copied');
+      setTimeout(() => {
+        btnCopy.textContent = 'Copy Invite Link';
+        btnCopy.classList.remove('copied');
+      }, 2000);
+    }).catch(() => {
+      // Fallback: select text
+      prompt('Copy this invite link:', url.toString());
+    });
   });
 
   // Player events

@@ -255,9 +255,38 @@ input[type="text"]:focus {
   color: #ffcc00;
 }
 
+.room-code-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .room-code {
   font-size: 1.1rem;
   color: #aaa;
+}
+
+.btn-copy-link {
+  background: #2a2a4e;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 6px 14px;
+  color: #ffcc00;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-copy-link:hover {
+  background: #3a3a6e;
+  border-color: #ffcc00;
+}
+
+.btn-copy-link.copied {
+  background: #2a5a2a;
+  border-color: #44cc44;
+  color: #44cc44;
 }
 
 .room-code span {
