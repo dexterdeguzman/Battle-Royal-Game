@@ -1,7 +1,7 @@
 import { network } from './network.js';
 import { initLanding } from './screens/landing.js';
 import { initLobby, showLobby } from './screens/lobby.js';
-import { startGameScreen, stopGameScreen, setRound, resetForNewRound } from './screens/game.js';
+import { startGameScreen, stopGameScreen, setRound } from './screens/game.js';
 import { showRoundResults, hideRoundResults } from './screens/roundResults.js';
 import { showFinalResults, hideFinalResults } from './screens/finalResults.js';
 
@@ -27,7 +27,26 @@ export function showScreen(name, data) {
   // Screen-specific init
   if (name === 'lobby' && data) {
     showLobby(data);
+    // Update URL to include room code (so link is shareable)
+    if (data.code) {
+      const url = new URL(window.location);
+      url.searchParams.set('room', data.code);
+      window.history.replaceState({}, '', url);
+    }
   }
+
+  if (name === 'landing') {
+    // Clear room code from URL when back on landing
+    const url = new URL(window.location);
+    url.searchParams.delete('room');
+    window.history.replaceState({}, '', url);
+  }
+}
+
+// Check if URL has a room code to auto-join
+export function getRoomCodeFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('room')?.toUpperCase() || null;
 }
 
 // Initialize
@@ -35,6 +54,16 @@ function init() {
   network.connect();
   initLanding();
   initLobby();
+
+  // Check for room code in URL — show join-only view
+  const roomFromURL = getRoomCodeFromURL();
+  if (roomFromURL) {
+    showScreen('landing');
+    // Pre-fill the join code and show join card
+    document.getElementById('joinCode').value = roomFromURL;
+    // Auto-focus the join name field
+    setTimeout(() => document.getElementById('joinName').focus(), 300);
+  }
 
   // Countdown event
   network.on('countdown', (data) => {
@@ -61,8 +90,6 @@ function init() {
 
     // Cache avatar data from lobby players for the renderer
     const playersWithAvatars = [];
-    const lobbyList = document.getElementById('playerList');
-    // Get avatars from lobby data stored in players
     for (const p of data.players) {
       playersWithAvatars.push({
         id: p.id,
@@ -71,13 +98,8 @@ function init() {
       });
     }
 
-    if (data.round === 1) {
-      // First round: start fresh game engine
-      startGameScreen(data.arena, playersWithAvatars);
-    } else {
-      // Subsequent rounds: reset engine state
-      resetForNewRound(playersWithAvatars);
-    }
+    // Always start a fresh game engine (engine is destroyed when returning to lobby between rounds)
+    startGameScreen(data.arena, playersWithAvatars);
 
     setRound(data.round, 2);
   });
