@@ -138,7 +138,6 @@ export class Renderer {
     if (!players) return;
     const ctx = this.ctx;
     const BODY_RADIUS = 22; // bigger character body
-    const AUTO_SHOOT_RADIUS = 300;
 
     // Draw other players first, local player on top
     const sorted = [...players].sort((a, b) => {
@@ -151,17 +150,6 @@ export class Renderer {
       if (!player.alive) continue;
 
       const isLocal = player.id === localPlayerId;
-
-      // Auto-shoot range indicator (only for local player, subtle)
-      if (isLocal) {
-        ctx.strokeStyle = 'rgba(255, 255, 100, 0.12)';
-        ctx.lineWidth = 1;
-        ctx.setLineDash([8, 6]);
-        ctx.beginPath();
-        ctx.arc(player.x, player.y, AUTO_SHOOT_RADIUS, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
 
       // Shadow under character
       ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
@@ -205,21 +193,6 @@ export class Renderer {
       );
       ctx.fill();
       ctx.lineCap = 'butt';
-
-      // Targeting line when auto-shooting
-      if (player.autoTarget) {
-        const target = players.find(p => p.id === player.autoTarget && p.alive);
-        if (target) {
-          ctx.strokeStyle = 'rgba(255, 50, 50, 0.25)';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([4, 4]);
-          ctx.beginPath();
-          ctx.moveTo(player.x, player.y);
-          ctx.lineTo(target.x, target.y);
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-      }
 
       // Name label
       ctx.fillStyle = '#fff';

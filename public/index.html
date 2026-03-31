@@ -76,13 +76,13 @@
             <h2>How to Play</h2>
             <ul>
               <li><strong>WASD</strong> or <strong>Arrow Keys</strong> - Move</li>
-              <li><strong>Auto-Shoot</strong> - Your character shoots non-stop! Aims at nearest enemy when close.</li>
+              <li><strong>Auto-Shoot</strong> - Your character shoots non-stop in the direction you move!</li>
               <li><strong>Tab</strong> - Scoreboard</li>
             </ul>
             <h3>Rules</h3>
             <ul>
               <li>Your uploaded photo IS your character</li>
-              <li>Your character always fires! Get close for auto-aim</li>
+              <li>Your character always fires in your movement direction</li>
               <li>Last player standing wins the round</li>
               <li>2 rounds per game</li>
               <li>A shrinking zone forces players together</li>
@@ -148,10 +148,13 @@
     </div>
   </div>
 
-  <!-- Spectator Banner -->
-  <div id="spectatorBanner" class="spectator-banner" style="display:none">
-    <span>ELIMINATED</span> - Spectating: <span id="spectatingName">...</span>
-    <small>(Left/Right arrow to switch)</small>
+  <!-- Spectator Panel -->
+  <div id="spectatorPanel" class="spectator-panel" style="display:none">
+    <div class="spectator-header">
+      <span class="spectator-eliminated">ELIMINATED</span>
+      <span>Spectating: <strong id="spectatingName">...</strong></span>
+    </div>
+    <div class="spectator-players" id="spectatorPlayerList"></div>
   </div>
 
   <script src="/socket.io/socket.io.js"></script>
