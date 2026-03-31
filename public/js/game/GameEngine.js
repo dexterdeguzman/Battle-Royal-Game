@@ -94,8 +94,9 @@ export class GameEngine {
     network.off('gameState', this._onGameState);
     network.off('playerKilled', this._onPlayerKilled);
 
-    // Hide spectator banner
-    document.getElementById('spectatorBanner').style.display = 'none';
+    // Hide spectator panel
+    document.getElementById('spectatorPanel').style.display = 'none';
+    document.getElementById('spectatorPlayerList').innerHTML = '';
   }
 
   loop() {
@@ -144,27 +145,17 @@ export class GameEngine {
       }
     }
 
-    // Spectator controls
-    if (this.spectating) {
-      const now = performance.now();
-      if (now - this._lastSpecSwitch > 300) {
-        if (this.input.keys.has('arrowleft') || this.input.keys.has(',')) {
-          this.switchSpectateTarget(-1);
-          this._lastSpecSwitch = now;
-        }
-        if (this.input.keys.has('arrowright') || this.input.keys.has('.')) {
-          this.switchSpectateTarget(1);
-          this._lastSpecSwitch = now;
-        }
-      }
+    // Spectator UI
+    if (this.spectating && this.currentState) {
+      const panel = document.getElementById('spectatorPanel');
+      panel.style.display = 'block';
 
-      // Update spectator banner
-      const banner = document.getElementById('spectatorBanner');
-      banner.style.display = 'block';
-      if (this.currentState) {
-        const target = this.currentState.players.find(p => p.id === this.spectateTarget);
-        document.getElementById('spectatingName').textContent = target?.name || '...';
-      }
+      // Update spectating name
+      const target = this.currentState.players.find(p => p.id === this.spectateTarget);
+      document.getElementById('spectatingName').textContent = target?.name || '...';
+
+      // Update player buttons list
+      this.updateSpectatorPlayerList();
     }
 
     // Update particles
@@ -195,18 +186,54 @@ export class GameEngine {
     if (!this.currentState) return;
     const alive = this.currentState.players.filter(p => p.alive && p.id !== this.localPlayerId);
     if (alive.length > 0) {
-      this.spectateIndex = 0;
       this.spectateTarget = alive[0].id;
     }
   }
 
-  switchSpectateTarget(dir) {
-    if (!this.currentState) return;
-    const alive = this.currentState.players.filter(p => p.alive);
-    if (alive.length === 0) return;
+  spectatePlayer(playerId) {
+    this.spectateTarget = playerId;
+  }
 
-    this.spectateIndex = (this.spectateIndex + dir + alive.length) % alive.length;
-    this.spectateTarget = alive[this.spectateIndex].id;
+  updateSpectatorPlayerList() {
+    if (!this.currentState) return;
+
+    const container = document.getElementById('spectatorPlayerList');
+    const alive = this.currentState.players.filter(p => p.alive);
+
+    // Only rebuild if player count changed (avoid flickering)
+    const currentBtnCount = container.querySelectorAll('.spectator-player-btn').length;
+    if (currentBtnCount === alive.length) {
+      // Just update active state
+      container.querySelectorAll('.spectator-player-btn').forEach(btn => {
+        const id = btn.dataset.playerId;
+        btn.classList.toggle('active', id === this.spectateTarget);
+      });
+      return;
+    }
+
+    container.innerHTML = '';
+    for (const player of alive) {
+      const btn = document.createElement('button');
+      btn.className = 'spectator-player-btn' + (player.id === this.spectateTarget ? ' active' : '');
+      btn.dataset.playerId = player.id;
+
+      const avatarImg = this.renderer.avatarCache[player.id];
+      const avatarHtml = avatarImg?.src
+        ? `<div class="spec-avatar"><img src="${avatarImg.src}" alt=""></div>`
+        : `<div class="spec-avatar"></div>`;
+
+      btn.innerHTML = `${avatarHtml} ${this.escapeHtml(player.name)}`;
+      btn.addEventListener('click', () => {
+        this.spectatePlayer(player.id);
+      });
+      container.appendChild(btn);
+    }
+  }
+
+  escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
   }
 
   draw() {

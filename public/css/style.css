@@ -512,28 +512,85 @@ input[type="text"]:focus {
   letter-spacing: 3px;
 }
 
-/* Spectator Banner */
-.spectator-banner {
+/* Spectator Panel */
+.spectator-panel {
   position: fixed;
-  top: 20px;
+  top: 15px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(255, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.85);
   border: 1px solid #ff4444;
-  border-radius: 8px;
-  padding: 10px 24px;
+  border-radius: 12px;
+  padding: 12px 20px;
   z-index: 15;
+  font-size: 0.85rem;
+  min-width: 280px;
+  max-width: 500px;
+}
+
+.spectator-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #333;
+}
+
+.spectator-eliminated {
+  color: #ff4444;
+  font-weight: 700;
   font-size: 0.9rem;
 }
 
-.spectator-banner span {
-  color: #ff4444;
-  font-weight: 700;
+.spectator-header strong {
+  color: #ffcc00;
 }
 
-.spectator-banner small {
-  color: #888;
-  margin-left: 10px;
+.spectator-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.spectator-player-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: #1a1a2e;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #ccc;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.15s;
+}
+
+.spectator-player-btn:hover {
+  background: #2a2a4e;
+  border-color: #ffcc00;
+  color: #fff;
+}
+
+.spectator-player-btn.active {
+  background: #2a2a4e;
+  border-color: #ffcc00;
+  color: #ffcc00;
+}
+
+.spectator-player-btn .spec-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #333;
+  overflow: hidden;
+}
+
+.spectator-player-btn .spec-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Scrollbar */

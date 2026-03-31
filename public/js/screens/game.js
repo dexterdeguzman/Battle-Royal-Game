@@ -35,7 +35,8 @@ export function resetForNewRound(playersData) {
     engine.spectateTarget = null;
     engine.particles.clear();
     engine.hud.killFeed = [];
-    document.getElementById('spectatorBanner').style.display = 'none';
+    document.getElementById('spectatorPanel').style.display = 'none';
+    document.getElementById('spectatorPlayerList').innerHTML = '';
 
     if (playersData) {
       engine.renderer.cacheAvatars(playersData);

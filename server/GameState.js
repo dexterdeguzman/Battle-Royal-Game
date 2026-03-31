@@ -92,16 +92,10 @@ class GameState {
     player.x = Math.max(C.PLAYER_RADIUS + 20, Math.min(C.MAP_WIDTH - C.PLAYER_RADIUS - 20, player.x));
     player.y = Math.max(C.PLAYER_RADIUS + 20, Math.min(C.MAP_HEIGHT - C.PLAYER_RADIUS - 20, player.y));
 
-    // Auto-aim: lock onto nearest enemy in range, otherwise face movement direction
-    const nearest = this.findNearestEnemy(player);
-    if (nearest) {
-      player.angle = Math.atan2(nearest.y - player.y, nearest.x - player.x);
-      player.autoTarget = nearest.id;
-    } else {
-      player.autoTarget = null;
-      if (input.dx !== 0 || input.dy !== 0) {
-        player.angle = Math.atan2(input.dy, input.dx);
-      }
+    // Face movement direction (no auto-aim)
+    player.autoTarget = null;
+    if (input.dx !== 0 || input.dy !== 0) {
+      player.angle = Math.atan2(input.dy, input.dx);
     }
 
     // Always auto-shoot (fires in whatever direction the player is facing)
@@ -123,23 +117,6 @@ class GameState {
         player.lastShotTime = now;
       }
     }
-  }
-
-  findNearestEnemy(player) {
-    let nearest = null;
-    let nearestDist = C.AUTO_SHOOT_RADIUS * C.AUTO_SHOOT_RADIUS;
-
-    for (const other of this.players.values()) {
-      if (other.id === player.id || !other.alive) continue;
-      const dx = other.x - player.x;
-      const dy = other.y - player.y;
-      const distSq = dx * dx + dy * dy;
-      if (distSq < nearestDist) {
-        nearestDist = distSq;
-        nearest = other;
-      }
-    }
-    return nearest;
   }
 
   collidesWithWalls(x, y, radius) {
