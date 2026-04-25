@@ -101,7 +101,7 @@ function init() {
     // Always start a fresh game engine (engine is destroyed when returning to lobby between rounds)
     startGameScreen(data.arena, playersWithAvatars);
 
-    setRound(data.round, 2);
+    setRound(data.round, data.totalRounds || 3);
   });
 
   // Round end
