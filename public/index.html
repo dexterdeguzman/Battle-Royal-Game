@@ -78,20 +78,21 @@
           <div class="instructions-box">
             <h2>How to Play</h2>
             <ul>
-              <li><strong>WASD</strong> or <strong>Arrow Keys</strong> - Move</li>
+              <li><strong>WASD</strong> or <strong>Arrow Keys</strong> - Move (desktop)</li>
+              <li><strong>On-screen joystick</strong> - Move (mobile/touch)</li>
               <li><strong>Auto-Shoot</strong> - Your character shoots non-stop in the direction you move!</li>
-              <li><strong>Tab</strong> - Scoreboard</li>
+              <li><strong>Tab</strong> - Scoreboard (desktop)</li>
             </ul>
             <h3>Rules</h3>
             <ul>
               <li>Your uploaded photo IS your character</li>
               <li>Your character always fires in your movement direction</li>
               <li>Last player standing wins the round</li>
-              <li>2 rounds per game</li>
+              <li>3 rounds per game</li>
               <li>A shrinking zone forces players together</li>
               <li>Stay inside the safe zone or take damage!</li>
               <li>Points: Placement + 2pts per kill</li>
-              <li>Highest total score after 2 rounds wins!</li>
+              <li>Highest total score after 3 rounds wins!</li>
             </ul>
           </div>
           <button id="btnStartGame" class="btn btn-primary btn-large" style="display:none">
@@ -135,7 +136,7 @@
   <div id="screen-gameOver" class="screen overlay">
     <div class="gameover-container">
       <h1>GAME OVER</h1>
-      <div id="winnerDisplay" class="winner-display"></div>
+      <div id="podium" class="podium"></div>
       <table id="finalResultsTable" class="results-table">
         <thead>
           <tr>
@@ -148,6 +149,13 @@
         <tbody></tbody>
       </table>
       <p class="results-timer">Returning to lobby in <span id="gameOverTimer">15</span>s...</p>
+    </div>
+  </div>
+
+  <!-- Mobile Touch Joystick -->
+  <div id="touchJoystick" class="touch-joystick" style="display:none">
+    <div class="joystick-base">
+      <div class="joystick-stick" id="joystickStick"></div>
     </div>
   </div>
 

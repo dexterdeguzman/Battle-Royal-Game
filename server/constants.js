@@ -18,7 +18,7 @@ module.exports = {
   AUTO_SHOOT_RADIUS: 300, // auto-shoot when enemy within this distance
 
   MAX_PLAYERS: 20,
-  ROUNDS_PER_GAME: 2,
+  ROUNDS_PER_GAME: 3,
 
   ZONE_INITIAL_RADIUS: 2200,
   ZONE_WARNING_TIME: 20,    // seconds into round when warning appears

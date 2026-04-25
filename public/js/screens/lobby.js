@@ -5,7 +5,7 @@ let currentPlayers = [];
 let creatorId = null;
 let roomCode = null;
 let nextRound = 1;
-let totalRounds = 2;
+let totalRounds = 3;
 
 export function initLobby() {
   const btnStart = document.getElementById('btnStartGame');
@@ -57,7 +57,7 @@ export function initLobby() {
 
     // Track which round is next
     const currentRound = data.currentRound || 0;
-    totalRounds = data.totalRounds || 2;
+    totalRounds = data.totalRounds || 3;
     nextRound = currentRound + 1;
 
     showScreen('lobby', {

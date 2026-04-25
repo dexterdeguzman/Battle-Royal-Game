@@ -155,6 +155,7 @@ class Room {
     // Send round start (include avatar data so clients can cache)
     this.io.to(this.code).emit('roundStart', {
       round: this.currentRound,
+      totalRounds: C.ROUNDS_PER_GAME,
       players: [...this.players.values()].map(p => ({
         ...p.toSnapshot(),
         avatar: p.avatar,
