@@ -1,10 +1,12 @@
 import { network } from '../network.js';
 import { showScreen } from '../main.js';
+import { initXmas } from './xmas.js';
 
 let createAvatarData = null;
 let joinAvatarData = null;
 
 export function initLanding() {
+  initXmas();
   const btnCreate = document.getElementById('btnCreate');
   const btnJoin = document.getElementById('btnJoin');
   const createAvatar = document.getElementById('createAvatar');

@@ -137,17 +137,40 @@ export class HUD {
     const mapSize = 140;
     const mx = w - mapSize - 15;
     const my = h - mapSize - 15;
-    const scale = mapSize / 3000; // map is 3000x3000
+    const mapW = (state.arena && state.arena.width) || 5000;
+    const scale = mapSize / mapW;
 
-    // Background
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+    // Background (snowy night)
+    ctx.fillStyle = 'rgba(14, 26, 48, 0.8)';
     ctx.fillRect(mx, my, mapSize, mapSize);
-    ctx.strokeStyle = '#444';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(mx, my, mapSize, mapSize);
 
-    // Zone circle
+    // Cover pieces, so players can find their way around the bigger map
+    if (state.arena && state.arena.walls) {
+      ctx.fillStyle = 'rgba(220, 235, 255, 0.35)';
+      for (const wall of state.arena.walls) {
+        if (wall.w >= mapW || wall.h >= mapW) continue; // skip outer border
+        ctx.fillRect(mx + wall.x * scale, my + wall.y * scale,
+          Math.max(1, wall.w * scale), Math.max(1, wall.h * scale));
+      }
+    }
+
+    // Candy-cane frame
+    ctx.lineWidth = 3;
+    ctx.setLineDash([6, 6]);
+    ctx.strokeStyle = '#f4f9ff';
+    ctx.strokeRect(mx, my, mapSize, mapSize);
+    ctx.lineDashOffset = 6;
+    ctx.strokeStyle = '#d4122b';
+    ctx.strokeRect(mx, my, mapSize, mapSize);
+    ctx.setLineDash([]);
+    ctx.lineDashOffset = 0;
+
+    // Zone circle (clipped so it never spills outside the minimap)
     if (state.zone) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(mx, my, mapSize, mapSize);
+      ctx.clip();
       ctx.strokeStyle = 'rgba(255, 100, 100, 0.6)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -158,6 +181,7 @@ export class HUD {
         0, Math.PI * 2
       );
       ctx.stroke();
+      ctx.restore();
     }
 
     // Players

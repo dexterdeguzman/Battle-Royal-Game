@@ -35,17 +35,23 @@ export class ParticleSystem {
     }
   }
 
+  // Christmas theme: puff of snow when throwing
   muzzleFlash(x, y, angle) {
-    this.emitDirectional(x, y, angle, 6, '#ffcc00', 200, 0.12, 3, 0.6);
+    this.emitDirectional(x, y, angle, 6, '#e8f4ff', 180, 0.15, 3, 0.7);
   }
 
+  // Snowball splat
   hitEffect(x, y) {
-    this.emit(x, y, 5, '#ff4444', 100, 0.2, 2);
+    this.emit(x, y, 6, '#ffffff', 110, 0.25, 2.5);
+    this.emit(x, y, 3, '#ff4444', 80, 0.2, 2);
   }
 
+  // Festive confetti burst
   deathEffect(x, y) {
-    this.emit(x, y, 20, '#ff4444', 150, 0.5, 4);
-    this.emit(x, y, 10, '#ffcc00', 100, 0.3, 3);
+    this.emit(x, y, 12, '#ff4d4d', 160, 0.6, 4);
+    this.emit(x, y, 10, '#3ccf6e', 150, 0.6, 4);
+    this.emit(x, y, 8, '#ffd84d', 120, 0.5, 3);
+    this.emit(x, y, 12, '#ffffff', 90, 0.7, 3);
   }
 
   update(dt) {

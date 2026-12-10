@@ -18,6 +18,9 @@ export function showScreen(name, data) {
     document.getElementById(`screen-${s}`)?.classList.remove('active');
   });
 
+  // Christmas background only on the menu screens
+  document.body.classList.toggle('xmas-on', name === 'landing' || name === 'lobby');
+
   // Show requested screen
   const el = document.getElementById(`screen-${name}`);
   if (el) {

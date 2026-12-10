@@ -3,19 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OM Product x Data Battle Royale</title>
+  <title>OM Battle Royale</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="xmas-on">
   <!-- Game Canvas (always present, hidden when not playing) -->
   <canvas id="gameCanvas"></canvas>
 
+  <!-- Christmas background (decorative) -->
+  <div class="xmas-bg" id="xmasBg" aria-hidden="true">
+    <div class="xmas-stars"></div>
+    <div class="xmas-moon"></div>
+    <div class="xmas-sleigh">🦌🦌🛷<span class="xmas-sleigh-santa">🎅</span></div>
+    <svg class="xmas-lights" viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <path d="M0,10 Q150,60 300,10 T600,10 T900,10 T1200,10" fill="none" stroke="#2b3a2b" stroke-width="3"/>
+    </svg>
+    <div class="xmas-bulbs" id="xmasBulbs"></div>
+    <canvas class="xmas-snow" id="xmasSnow"></canvas>
+    <svg class="xmas-hills" viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <path d="M0,170 C240,110 420,200 720,150 C1000,105 1200,190 1440,140 L1440,260 L0,260 Z" fill="#cfe3f2" opacity="0.35"/>
+      <g fill="#0f2a1e">
+        <polygon points="90,175 130,60 170,175"/><polygon points="100,120 130,30 160,120"/>
+        <polygon points="210,170 240,90 270,170"/>
+        <polygon points="1180,165 1225,50 1270,165"/><polygon points="1192,110 1225,20 1258,110"/>
+        <polygon points="1300,160 1330,85 1360,160"/>
+        <polygon points="1060,170 1085,105 1110,170"/>
+      </g>
+      <path d="M0,210 C300,170 520,235 800,200 C1060,170 1250,225 1440,195 L1440,260 L0,260 Z" fill="#eef6fc"/>
+    </svg>
+    <div class="xmas-tree" >
+      <div class="xmas-tree-star">★</div>
+      <svg viewBox="0 0 120 170">
+        <polygon points="60,10 100,70 20,70" fill="#1f6b3a"/>
+        <polygon points="60,40 110,115 10,115" fill="#1a5e33"/>
+        <polygon points="60,75 118,155 2,155" fill="#155029"/>
+        <rect x="52" y="155" width="16" height="15" fill="#5b3a1e"/>
+      </svg>
+      <span class="orn o1"></span><span class="orn o2"></span><span class="orn o3"></span>
+      <span class="orn o4"></span><span class="orn o5"></span><span class="orn o6"></span>
+      <span class="orn o7"></span>
+    </div>
+  </div>
+
   <!-- Landing Screen -->
-  <div id="screen-landing" class="screen active">
+  <div id="screen-landing" class="screen active xmas">
     <div class="landing-container">
-      <h1 class="game-title">OM PRODUCT x DATA</h1>
+      <p class="xmas-badge">❄ Holiday Edition ❄</p>
+      <h1 class="game-title"><span class="hat-word"><span class="santa-hat" aria-hidden="true"></span>OM</span></h1>
       <h2 class="game-title-sub">BATTLE ROYALE</h2>
-      <p class="game-subtitle">Last one standing wins!</p>
+      <p class="game-subtitle">Last one standing wins! 🎄</p>
 
       <div class="landing-actions">
         <div class="action-card">
@@ -58,10 +94,10 @@
   </div>
 
   <!-- Lobby Screen -->
-  <div id="screen-lobby" class="screen">
+  <div id="screen-lobby" class="screen xmas">
     <div class="lobby-container">
       <div class="lobby-header">
-        <h1>GAME LOBBY</h1>
+        <h1><span class="hat-word"><span class="santa-hat" aria-hidden="true"></span>GAME</span> LOBBY 🎄</h1>
         <div class="room-code-section">
           <div class="room-code">Room Code: <span id="lobbyCode"></span></div>
           <button id="btnCopyLink" class="btn-copy-link" title="Copy invite link">Copy Invite Link</button>
